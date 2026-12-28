@@ -44,4 +44,11 @@ ng serve
 
 ## Captures d'écran
 
-*(À compléter après exécution locale : vue catalogue, filtre par catégorie, page de détail et chargement différé de `/about` dans l'onglet Network.)*
+### Catalogue des événements
+![Catalogue des événements](docs/screenshots/catalogue.png)
+
+### Page de détail d'un événement
+![Détail d'un événement](docs/screenshots/details.png)
+
+### Page À propos (chargée en lazy loading)
+![Page À propos](docs/screenshots/about.png)
