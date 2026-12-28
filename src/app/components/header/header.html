@@ -1,0 +1,19 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/events">
+      <span class="brand-name">EventHub</span>
+      <span class="brand-tag">Association étudiante</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a
+        routerLink="/events"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: false }"
+      >
+        Événements
+      </a>
+      <a routerLink="/about" routerLinkActive="active">À propos</a>
+    </nav>
+  </div>
+</header>
