@@ -9,10 +9,11 @@
       <a
         routerLink="/events"
         routerLinkActive="active"
-        [routerLinkActiveOptions]="{ exact: false }"
+        [routerLinkActiveOptions]="{ exact: true }"
       >
         Événements
       </a>
+      <a routerLink="/events/add" routerLinkActive="active">Ajouter un événement</a>
       <a routerLink="/about" routerLinkActive="active">À propos</a>
     </nav>
   </div>
