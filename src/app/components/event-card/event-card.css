@@ -87,7 +87,8 @@
 }
 
 .btn-fav,
-.btn-details {
+.btn-details,
+.btn-delete {
   font-size: 0.86rem;
   font-weight: 500;
   padding: 0.48rem 0.8rem;
@@ -123,4 +124,14 @@
 
 .btn-details:hover {
   background-color: #1d4ed8;
+}
+
+.btn-delete {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.btn-delete:hover {
+  background-color: #fee2e2;
 }

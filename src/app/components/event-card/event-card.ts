@@ -13,8 +13,13 @@ export class EventCard {
   event = input.required<EventItem>();
   isFavorite = input<boolean>(false);
   toggleFavorite = output<number>();
+  deleteEvent = output<number>();
 
   onToggleFavorite(): void {
     this.toggleFavorite.emit(this.event().id);
+  }
+
+  onDeleteEvent(): void {
+    this.deleteEvent.emit(this.event().id);
   }
 }

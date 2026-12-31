@@ -1,6 +1,5 @@
-import { Component, computed, signal } from '@angular/core';
-import { EVENTS } from '../../data/events.data';
-import { EventItem } from '../../models/event.model';
+import { Component, computed, inject, signal } from '@angular/core';
+import { EventService } from '../../services/event.service';
 import { EventCard } from '../event-card/event-card';
 
 @Component({
@@ -10,13 +9,17 @@ import { EventCard } from '../event-card/event-card';
   styleUrl: './event-list.css'
 })
 export class EventList {
-  events = signal<EventItem[]>(EVENTS);
-  favoriteIds = signal<number[]>([]);
+  private readonly eventService = inject(EventService);
+
+  readonly events = this.eventService.events;
+  readonly favorites = this.eventService.favorites;
+  readonly eventCount = this.eventService.eventCount;
+  readonly favoriteCount = this.eventService.favoriteCount;
+  readonly freeEventCount = this.eventService.freeEventCount;
+
   selectedCategory = signal<string>('Tous');
 
-  readonly categories = ['Tous', 'Atelier', 'Conférence', 'Rencontre', 'Compétition'];
-
-  favoritesCount = computed(() => this.favoriteIds().length);
+  readonly categories = ['Tous', 'Atelier', 'Conférence', 'Sport', 'Rencontre', 'Compétition'];
 
   filteredEvents = computed(() => {
     const category = this.selectedCategory();
@@ -31,12 +34,16 @@ export class EventList {
   }
 
   onToggleFavorite(eventId: number): void {
-    this.favoriteIds.update((ids) =>
-      ids.includes(eventId) ? ids.filter((id) => id !== eventId) : [...ids, eventId]
-    );
+    this.eventService.toggleFavorite(eventId);
+  }
+
+  onDeleteEvent(eventId: number): void {
+    if (window.confirm('Voulez-vous vraiment supprimer cet événement ?')) {
+      this.eventService.deleteEvent(eventId);
+    }
   }
 
   isFavorite(eventId: number): boolean {
-    return this.favoriteIds().includes(eventId);
+    return this.favorites().includes(eventId);
   }
 }

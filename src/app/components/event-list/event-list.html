@@ -5,8 +5,16 @@
       <p class="subtitle">Activités proposées par l’association pour le semestre.</p>
     </div>
 
-    <div class="favorites-counter" aria-live="polite">
-      Favoris sélectionnés : <strong>{{ favoritesCount() }}</strong>
+    <div class="counters" aria-live="polite">
+      <div class="counter-item">
+        Total : <strong>{{ eventCount() }}</strong>
+      </div>
+      <div class="counter-item">
+        Favoris : <strong>{{ favoriteCount() }}</strong>
+      </div>
+      <div class="counter-item">
+        Gratuits : <strong>{{ freeEventCount() }}</strong>
+      </div>
     </div>
   </div>
 
@@ -29,6 +37,7 @@
         [event]="event"
         [isFavorite]="isFavorite(event.id)"
         (toggleFavorite)="onToggleFavorite($event)"
+        (deleteEvent)="onDeleteEvent($event)"
       />
     } @empty {
       <p class="empty-state">Aucun événement disponible</p>

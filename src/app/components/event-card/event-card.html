@@ -1,6 +1,6 @@
 <article class="card" [class.active]="isFavorite()">
   <div class="card-media">
-    <img [src]="event().imageUrl" [alt]="event().title" loading="lazy" />
+    <img [src]="event().imageUrl || 'assets/atelier-ts.svg'" [alt]="event().title" loading="lazy" />
     <span class="category-badge">{{ event().category | uppercase }}</span>
   </div>
 
@@ -37,6 +37,10 @@
       <a class="btn-details" [routerLink]="['/events', event().id]">
         Voir les détails
       </a>
+
+      <button type="button" class="btn-delete" (click)="onDeleteEvent()">
+        Supprimer
+      </button>
     </div>
   </div>
 </article>
